@@ -314,3 +314,4 @@ docker exec -it communityboard-db-prod psql -U postgres -d communityboard
 **4. Migrations/Tables missing in production:**
 *Cause:* `SPRING_JPA_HIBERNATE_DDL_AUTO` might be stuck on `validate`.
 *Fix:* Ensure it is set to `update` for initial deployments so Hibernate automatically generates your SQL tables.
+<!-- Pipeline Verification Test -->
