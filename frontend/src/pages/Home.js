@@ -17,8 +17,8 @@ const ClearIcon = () => (
   </svg>
 );
 
-const PlusIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+const PlusIcon = ({ size = 20 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M5 12h14" />
     <path d="M12 5v14" />
   </svg>
@@ -101,10 +101,10 @@ const Home = () => {
   }
 
   return (
-    <section className="flex flex-col gap-8">
+    <section className="flex flex-col gap-5 md:gap-8">
       {/* Search + Create */}
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex flex-1 items-center gap-3" style={{ maxWidth: 691 }}>
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex w-full items-center gap-3 md:max-w-[691px] md:flex-1">
           <div className="flex flex-1 items-center gap-2.5 rounded-lg border border-stroke-medium bg-overlay-primary px-4 py-3">
             <SearchIcon className="shrink-0 text-body-secondary" />
             <input
@@ -141,16 +141,17 @@ const Home = () => {
         <Link
           id="home-link-create-post"
           to={user ? "/create-post" : "/login"}
-          className="flex items-center gap-2 rounded-lg bg-dark-blue px-5 py-2.5 text-sm font-medium text-bg-light transition-colors hover:bg-dark-blue-hover active:opacity-90"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-dark-blue py-3 text-base font-medium text-bg-light transition-colors hover:bg-dark-blue-hover active:opacity-90 md:w-auto md:px-5 md:py-2.5 md:text-sm"
         >
-          <PlusIcon />
+          <span className="md:hidden"><PlusIcon size={24} /></span>
+          <span className="hidden md:block"><PlusIcon size={20} /></span>
           <span>Create post</span>
         </Link>
       </div>
 
       {/* Category Filters */}
       <div className="flex items-center gap-4">
-        <span className="text-base text-dark-blue">Categories:</span>
+        <span className="hidden text-base text-dark-blue md:inline">Categories:</span>
         <div className="flex flex-wrap items-center gap-2.5" role="toolbar" aria-label="Filter by category">
           {allCategories.map((cat) => {
             const isActive = activeCategory === cat;
@@ -194,7 +195,7 @@ function EmptyState({ hasFilters }) {
       <img
         src="/assets/Messages 03.svg"
         alt=""
-        className="h-[280px] w-[280px]"
+        className="h-[200px] w-[200px] md:h-[280px] md:w-[280px]"
         aria-hidden="true"
       />
       <p className="text-center text-base text-body-tertiary">
