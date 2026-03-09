@@ -1,12 +1,44 @@
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f6fa; color: #2d3436; }
-.container { max-width: 1100px; margin: 0 auto; padding: 20px; }
-.btn { padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
-.btn-primary { background: #0984e3; color: white; }
-.btn-primary:hover { background: #0773c5; }
-.btn-danger { background: #d63031; color: white; }
-.card { background: white; border-radius: 8px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.08); }
-input, textarea, select { width: 100%; padding: 10px; border: 1px solid #dfe6e9; border-radius: 6px; margin-bottom: 12px; font-size: 14px; }
-.navbar { background: #2d3436; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
-.navbar a { color: white; text-decoration: none; margin-left: 20px; }
-.navbar a:hover { text-decoration: underline; }
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #fdfdfd;
+  color: #08283b;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #08283b;
+  box-shadow: 0 0 0 2px rgba(8, 40, 59, 0.15);
+}
+
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #08283b;
+  outline-offset: 2px;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
